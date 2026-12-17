@@ -123,8 +123,17 @@ def decide(item: ItemFacts, order: OrderFacts, ticket: TicketFacts, mold: dict, 
     # R12 — kit: pro-rate this part's share of what was actually paid for the kit.
     base_price = _d(item.price_paid)
     if item.kit_parts:
+        matches = [p for p in item.kit_parts if p["name"] == item.returned_part_name]
+        if not matches:
+            # Which part was returned couldn't be identified (e.g. free-text
+            # parsing didn't extract it, or the name didn't match). Never guess
+            # which part to prorate against — handing off avoids paying out
+            # against the wrong part's price.
+            return Decision(action="handoff", rules=["R12"],
+                             note="Kit item: couldn't identify which part was returned; "
+                                  "needs a person to confirm before refunding.")
         total_list = sum(_d(p["list_price"]) for p in item.kit_parts)
-        part = next(p for p in item.kit_parts if p["name"] == item.returned_part_name)
+        part = matches[0]
         base_price = _d(item.price_paid) * _d(part["list_price"]) / total_list
         cap = base_price - _d(item.already_refunded)
 
