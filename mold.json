@@ -26,8 +26,8 @@
       "return_window_days": 30,
       "return_window_rules": [
         {
-          "delivered_from": "2000-11-15",
-          "delivered_to": "2000-12-31",
+          "delivered_from": "2026-11-15",
+          "delivered_to": "2026-12-31",
           "days": 45
         }
       ],
