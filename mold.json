@@ -16,5 +16,29 @@
       "repeat_returns_window_days": 90,
       "repeat_returns_max": 3
     }
+  },
+  {
+    "version": "2.0.0",
+    "effective_from": "2026-12-14T20:00:00Z",
+    "mold": {
+      "version": "1.0.0",
+      "effective_from": "2000-01-01",
+      "return_window_days": 30,
+      "return_window_rules": [
+        {
+          "delivered_from": "2000-11-15",
+          "delivered_to": "2000-12-31",
+          "days": 45
+        }
+      ],
+      "late_window_end_days": 60,
+      "late_bonus_pct": 0.1,
+      "defect_window_days": 365,
+      "label_fee": 8.0,
+      "incomplete_deduction_pct": 0.15,
+      "approval_threshold": 150.0,
+      "repeat_returns_window_days": 90,
+      "repeat_returns_max": 3
+    }
   }
 ]
